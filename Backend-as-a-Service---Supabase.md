@@ -5,4 +5,12 @@ Backend-as-a-Service (BaaS) es un modelo de servicio en la nube en el que los de
 
 [BaaS] (https://www.cloudflare.com/es-es/learning/serverless/glossary/backend-as-a-service-baas/)
 
-### Diferencia de Paas y SaaS
+### Principales diferencias entre PaaS y SaaS:
+
+* BaaS: Se centra en proporcionar solo el backend de una aplicación (bases de datos, autenticación, etc.).
+
+* PaaS: Ofrece una plataforma completa para desarrollar, desplegar y gestionar aplicaciones, incluyendo tanto el backend como el frontend.
+
+* SaaS: Proporciona aplicaciones listas para usar directamente por los usuarios finales, sin necesidad de personalización del backend.
+
+[Diferencia] (https://cloud.google.com/learn/paas-vs-iaas-vs-saas)
