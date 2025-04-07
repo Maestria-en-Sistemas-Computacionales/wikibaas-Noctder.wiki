@@ -14,3 +14,17 @@ Backend-as-a-Service (BaaS) es un modelo de servicio en la nube en el que los de
 * SaaS: Proporciona aplicaciones listas para usar directamente por los usuarios finales, sin necesidad de personalización del backend.
 
 [Diferencia] (https://cloud.google.com/learn/paas-vs-iaas-vs-saas)
+
+# ¿Cuáles son las principales ventajas de usar BaaS en proyectos IoT?
+
+### Principales ventajas 
+
+* Mayor Eficiencia y Velocidad de Desarrollo: BaaS permite a los desarrolladores centrarse en la lógica de la aplicación y la experiencia del usuario, en lugar de dedicar tiempo a la construcción y gestión de la infraestructura de backend. Esto acelera el proceso de desarrollo, reduce los costes de desarrollo y permite lanzar aplicaciones más rápido al mercado.
+
+* Reducción de Costes: BaaS elimina la necesidad de invertir en servidores, bases de datos, seguridad y otros componentes de backend, lo que reduce significativamente los costes de desarrollo. Los modelos de suscripción de BaaS suelen ser más rentables que la gestión interna de la infraestructura de backend.
+
+* Escalabilidad y Fiabilidad: BaaS ofrece una infraestructura escalable que se adapta a las necesidades cambiantes de la aplicación. Los proveedores de BaaS se encargan de la gestión de la infraestructura, garantizando la disponibilidad y el rendimiento de la aplicación.
+
+* Seguridad y Cumplimiento: Los proveedores de BaaS se encargan de la seguridad de los datos y la infraestructura de backend, lo que garantiza el cumplimiento de las normas de seguridad y privacidad. Esto libera a los desarrolladores de la responsabilidad de gestionar la seguridad, permitiéndoles centrarse en otros aspectos del desarrollo.
+
+* Integración con Otros Servicios: BaaS suele ofrecer integraciones con otros servicios, como plataformas de análisis, redes sociales, plataformas de pago y más. Esto simplifica el proceso de desarrollo y permite crear aplicaciones con funciones más completas.
