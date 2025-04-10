@@ -30,3 +30,11 @@ Backend-as-a-Service (BaaS) es un modelo de servicio en la nube en el que los de
 * Integración con Otros Servicios: BaaS suele ofrecer integraciones con otros servicios, como plataformas de análisis, redes sociales, plataformas de pago y más. Esto simplifica el proceso de desarrollo y permite crear aplicaciones con funciones más completas.
 
 [Ventajas] (https://hrdtoolkit.org/baas/)
+
+# ¿Qué es Supabase y cómo se posiciona como alternativa a Firebase?
+
+### Qué es Supabase
+Es una plataforma de desarrollo backend que nos permite construir aplicaciones modernas con una base de datos en tiempo real, autenticación y almacenamiento integrado. [Supabase] (https://www.luisllamas.es/que-es-y-como-usar-supabase/)
+
+### Cómo se posiciona como alternativa a Firebase
+* **Consultas complejas:** Supabase utiliza PostgreSQL, un sistema de base de datos relacional de objetos de código abierto que admite consultas complejas. Firebase ofrece dos tipos de bases de datos: Realtime Database (una base de datos NoSQL en la nube) y Cloud Firestore (una base de datos NoSQL avanzada en la nube).
