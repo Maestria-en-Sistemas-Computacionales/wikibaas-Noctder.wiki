@@ -46,3 +46,6 @@ Es una plataforma de desarrollo backend que nos permite construir aplicaciones m
 * **Modelo de precios:** Supabase ofrece modelos de suscripción escalonados con límites que van desde Gratis, Pro ($25/mes) hasta Team ($599/mes), mientras que Firebase cobra según la cantidad de lecturas, escrituras, almacenamiento, etc.
 
 * **Confiabilidad y ecosistema:** Firebase ofrece una gama de extensiones prediseñadas que se integran con otros servicios de Firebase y Google Cloud. Gracias a su madurez y al respaldo de Google, se beneficia de un amplio ecosistema. Esto significa que el almacenamiento de archivos es más escalable, las bibliotecas cliente son más completas, cuenta con análisis de aplicaciones integrado y está mucho más probado. Si bien Supabase no cuenta con algunas de estas funciones integradas, puede ampliarse con extensiones de PostgreSQL, complementos de la comunidad y servicios de terceros.
+
+[Firebase vs. Supabase](https://dev.to/codeparrot/firebase-vs-supabase-4770)
+
