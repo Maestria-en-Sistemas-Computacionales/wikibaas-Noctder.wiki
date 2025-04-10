@@ -49,3 +49,18 @@ Es una plataforma de desarrollo backend que nos permite construir aplicaciones m
 
 [Firebase vs. Supabase](https://dev.to/codeparrot/firebase-vs-supabase-4770)
 
+# ¿Qué servicios ofrece Supabase (base de datos, autenticación, almacenamiento, funciones edge, etc.)?
+
+* **Base de datos (Database):** Supabase utiliza PostgreSQL, una base de datos relacional de código abierto conocida por su robustez y escalabilidad. Esto permite a los desarrolladores aprovechar las características avanzadas de SQL para gestionar datos de manera eficiente.
+
+* **Autenticación (Auth):** Ofrece servicios de autenticación que permiten gestionar el registro, inicio de sesión y permisos de los usuarios, facilitando la implementación de sistemas de seguridad en las aplicaciones.
+
+* **Almacenamiento (Storage):** Proporciona soluciones para el almacenamiento y gestión de archivos, permitiendo a las aplicaciones manejar contenido multimedia y otros tipos de datos de manera sencilla y segura.
+
+* **Funciones Edge (Edge Functions):** Supabase permite desplegar funciones serverless escritas en TypeScript o JavaScript que se ejecutan en ubicaciones geográficas cercanas a los usuarios, mejorando el rendimiento y reduciendo la latencia. Estas funciones son útiles para tareas como la escucha de webhooks o la integración con terceros.
+
+* **Actualizaciones en tiempo real (realtime):** Ofrece la capacidad de suscribirse a cambios en la base de datos y recibir actualizaciones instantáneas, lo que es esencial para aplicaciones que requieren sincronización en tiempo real.
+
+[Servicios](https://supabase.com/docs)
+
+# ¿Cómo se puede integrar Supabase con una aplicación web que consume datos de un dispositivo IoT?
