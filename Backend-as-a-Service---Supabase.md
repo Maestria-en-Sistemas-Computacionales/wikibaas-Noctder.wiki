@@ -165,3 +165,55 @@ Es una plataforma de desarrollo backend que nos permite construir aplicaciones m
   - Código fuente: [github.com/kong/kong](https://github.com/kong/kong)
   - Licencia: [Apache 2.0](https://github.com/Kong/kong/blob/master/LICENSE)
   - Idioma: Lua
+
+# ¿Qué conceptos de base de datos relacional se deben considerar al usar Supabase?
+
+* Tablas y Columnas:
+
+  - Definición: Las tablas son estructuras que almacenan datos en filas y columnas. Cada columna tiene un tipo de dato específico que define el tipo de información que puede contener.​
+
+  - Prácticas Recomendadas: Al crear tablas, es importante definir claramente los nombres y tipos de datos de las columnas para asegurar la integridad y coherencia de los datos. ​
+
+* Claves Primarias y Foráneas:
+
+  - Clave Primaria (Primary Key): Es una columna o conjunto de columnas que identifica de manera única cada fila en una tabla.​
+
+  - Clave Foránea (Foreign Key): Es una columna que establece una relación entre dos tablas, apuntando a la clave primaria de otra tabla. Esto es fundamental para mantener la integridad referencial y establecer relaciones entre datos. ​
+
+* Relaciones entre Tablas:
+
+  - Uno a Uno (1:1): Cada fila en la tabla A se relaciona con una única fila en la tabla B.​
+
+  - Uno a Muchos (1:N): Una fila en la tabla A puede estar relacionada con múltiples filas en la tabla B.​
+
+  - Muchos a Muchos (N:N): Múltiples filas en la tabla A pueden estar relacionadas con múltiples filas en la tabla B, generalmente gestionadas mediante una tabla intermedia.​
+
+  - Implementación en Supabase: Supabase detecta automáticamente las relaciones basadas en las claves foráneas definidas, facilitando la consulta y gestión de datos relacionados. ​
+
+* Consultas y Joins:
+
+  - Joins: Permiten combinar filas de dos o más tablas basadas en una columna común, esencial para recuperar datos distribuidos en múltiples tablas.​
+
+  - Consultas Anidadas: Supabase permite realizar consultas que incluyen datos relacionados, aprovechando las relaciones definidas para simplificar la recuperación de información compleja. ​
+
+* Índices:
+
+  - Propósito: Mejoran el rendimiento de las consultas al permitir un acceso más rápido a los datos.​
+
+  - Consideraciones: Es importante crear índices en columnas que se utilizan frecuentemente en condiciones de búsqueda o en cláusulas JOIN, pero evitando la sobrecarga de demasiados índices que pueden afectar el rendimiento de las operaciones de escritura.​
+
+* Integridad Referencial y Restricciones:
+
+  - Integridad Referencial: Garantiza que las relaciones entre tablas sean coherentes, por ejemplo, impidiendo la eliminación de una fila que es referenciada por una clave foránea en otra tabla.​
+
+  - Restricciones (Constraints): Incluyen reglas como NOT NULL, UNIQUE y CHECK que aseguran la validez y coherencia de los datos ingresados en las tablas.​
+
+* Normalización:
+
+  - Objetivo: Organizar los datos para reducir la redundancia y mejorar la integridad.​
+
+  - Aplicación: Dividir datos en múltiples tablas relacionadas y eliminar duplicaciones innecesarias, facilitando la actualización y mantenimiento de la base de datos.​
+
+* Extensiones de PostgreSQL:
+
+  - Utilización en Supabase: Supabase permite habilitar extensiones que amplían las funcionalidades de PostgreSQL, como PostGIS para datos geoespaciales o pgcrypto para funciones criptográficas.
