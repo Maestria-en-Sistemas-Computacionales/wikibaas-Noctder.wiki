@@ -64,3 +64,104 @@ Es una plataforma de desarrollo backend que nos permite construir aplicaciones m
 [Servicios](https://supabase.com/docs)
 
 # ¿Cómo se puede integrar Supabase con una aplicación web que consume datos de un dispositivo IoT?
+
+### **Enfoques**: Integrar Supabase en una aplicación web que consume datos de un dispositivo IoT puede lograrse mediante los siguientes enfoques:
+
+* **Conexión directa del dispositivo IoT a Supabase:** Utiliza bibliotecas específicas que permiten que dispositivos como ESP32 o ESP8266 se conecten directamente a Supabase. Por ejemplo, la biblioteca ESPSupabase facilita la conexión de estos dispositivos a Supabase a través de su API REST y WebSockets, incluyendo autenticación de usuarios. [Conexión](https://github.com/jhagas/ESPSupabase)
+
+* **Uso de plataformas intermedias para integrar MQTT con Supabase:** Si tu dispositivo IoT utiliza el protocolo MQTT para la comunicación, puedes emplear herramientas como **n8n** o **Peliqan** para crear flujos de trabajo que automaticen la transferencia de datos entre MQTT y Supabase sin necesidad de programar integraciones personalizadas.​ [n8n](https://n8n.io/integrations/mqtt/and/supabase/)
+
+* **Integración a través de plataformas de automatización:** Servicios como **Pipedream** ofrecen integraciones predefinidas entre APIs de dispositivos IoT, como Bolt IoT o Adafruit IO, y Supabase, permitiendo configurar flujos de trabajo que envían datos desde el dispositivo IoT a Supabase y viceversa.
+
+### **Pasos generales para la integración:** 
+
+* Configuración de Supabase:
+
+  - Crea una cuenta en Supabase y configura una base de datos que almacenará los datos del dispositivo IoT.​
+
+  - Define las tablas y estructuras necesarias para almacenar la información proveniente del dispositivo.​
+
+* Conexión del dispositivo IoT:
+
+  - Si el dispositivo es compatible con bibliotecas como ESPSupabase, implementa la conexión directa utilizando las funciones proporcionadas por estas herramientas.​
+
+  - Si el dispositivo utiliza MQTT, configura un broker MQTT y utiliza una plataforma intermedia para conectar este broker con Supabase.​
+
+* Desarrollo de la aplicación web:
+
+  - Utiliza el SDK de Supabase para conectar la aplicación web a la base de datos y acceder a los datos en tiempo real.​
+
+  - Implementa interfaces de usuario que presenten la información del dispositivo IoT de manera intuitiva y en tiempo real.
+
+# Arquitectura de Supabase
+
+![Supabase arquitectura](https://supabase.com/docs/_next/image?url=%2Fdocs%2Fimg%2Fsupabase-architecture.svg&w=640&q=75&dpl=dpl_8k5gn89QYwLwn9x2M6fbnLzNicyY)
+
+* Postgres (base de datos): Postgres es el núcleo de Supabase. No abstraemos la base de datos de Postgres: puedes acceder a ella y usarla con todos los privilegios. Ofrecemos herramientas que hacen que Postgres sea tan fácil de usar como Firebase.
+
+  - Documentos oficiales: [postgresql.org/docs](https://www.postgresql.org/docs/current/index.html)
+  - Código fuente: [github.com/postgres/postgres](https://github.com/postgres/postgres) (espejo)
+  - Licencia: [Licencia PostgreSQL](https://www.postgresql.org/about/licence/) - Idioma: C
+
+* Estudio (panel de control): Un panel de control de código abierto para administrar su base de datos y servicios.
+
+  - Documentos oficiales: [documentación de Supabase](https://supabase.com/docs)
+  - Código fuente: [github.com/supabase/supabase](https://github.com/supabase/supabase/tree/master/apps/studio)
+  - Licencia: [Apache 2](https://github.com/supabase/supabase/blob/master/LICENSE)
+  - Lenguaje: TypeScript
+
+* GoTrue (Autenticación): Una API basada en JWT para la gestión de usuarios y la emisión de tokens de acceso. Se integra con la seguridad de nivel de fila de PostgreSQL y los servidores de API.
+
+  - Documentos oficiales: [Documentos de referencia de Supabase Auth](https://supabase.com/docs/reference/auth)
+  - Código fuente: [github.com/subabase/gotrue](https://github.com/supabase/gotrue)
+  - Licencia: [MIT](https://github.com/supabase/gotrue/blob/master/LICENSE)
+  - Idioma: Ir
+
+* PostgREST (API): Un servidor web independiente que convierte tu base de datos Postgres directamente en una API RESTful. Lo usamos con nuestra [pg_graphql](https://github.com/supabase/pg_graphql)extensión para proporcionar una API GraphQL.
+
+  - Documentos oficiales: [postgrest.org](https://postgrest.org/)
+  - Código fuente: [github.com/PostgREST/postgrest](https://github.com/PostgREST/postgrest)
+  - Licencia: [MIT](https://github.com/PostgREST/postgrest/blob/main/LICENSE)
+  - Idioma: Haskell
+
+* Tiempo real (API y multijugador): Un motor WebSocket escalable para administrar la presencia de usuarios, transmitir mensajes y transmitir cambios en la base de datos.
+
+  - Documentos oficiales: [documentación de Supabase Realtime](https://supabase.com/docs/guides/realtime)
+  - Código fuente: [github.com/subabase/realtime](https://github.com/supabase/realtime)
+  - Licencia: [Apache 2](https://github.com/supabase/realtime/blob/main/LICENSE)
+  - Idioma: Elixir
+
+* API de almacenamiento (almacenamiento de archivos grandes): Un servicio de almacenamiento de objetos compatible con S3 que almacena metadatos en Postgres.
+
+  - Documentos oficiales: [Documentos de referencia de Supabase Storage](https://supabase.com/docs/reference/storage)
+  - Código fuente: [github.com/subabase/storage-api](https://github.com/supabase/storage-api)
+  - Licencia: [Apache 2.0](https://github.com/supabase/storage-api/blob/master/LICENSE)
+  - Lenguaje: Node.js / TypeScript
+
+* Deno (Funciones de borde): Un entorno de ejecución moderno para JavaScript y TypeScript.
+
+  - Documentos oficiales: [Documentación de Deno](https://deno.land/)
+  - Código fuente: [Código fuente de Deno](https://github.com/denoland/deno)
+  - Licencia: [MIT](https://github.com/denoland/deno/blob/main/LICENSE.md)
+  - Lenguaje: TypeScript / Rust
+
+* postgres-meta(gestión de bases de datos): Una API RESTful para administrar tu Postgres. Recupera tablas, añade roles y ejecuta consultas.
+
+  - Documentos oficiales: [supabase.github.io/postgres-meta](https://supabase.github.io/postgres-meta/)
+  - Código fuente: [github.com/subabase/postgres-meta](https://github.com/supabase/postgres-meta)
+  - Licencia: [Apache 2.0](https://github.com/supabase/postgres-meta/blob/master/LICENSE)
+  - Lenguaje: Node.js / TypeScript
+
+* Supervisor: Un agrupador de conexiones Postgres multiinquilino y nativo de la nube.
+
+  - Documentos oficiales: [Páginas de GitHub de Supavisor](https://supabase.github.io/supavisor/)
+  - Código fuente:[supabase/supavisor](https://github.com/supabase/supavisor)
+  - Licencia: [Apache 2.0](https://github.com/supabase/supavisor/blob/main/LICENSE)
+  - Idioma: Elixir
+
+* Kong (puerta de enlace API): Una puerta de enlace API nativa de la nube, construida sobre NGINX.
+
+  - Documentos oficiales: [docs.konghq.com](https://docs.konghq.com/)
+  - Código fuente: [github.com/kong/kong](https://github.com/kong/kong)
+  - Licencia: [Apache 2.0](https://github.com/Kong/kong/blob/master/LICENSE)
+  - Idioma: Lua
